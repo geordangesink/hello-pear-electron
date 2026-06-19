@@ -5,6 +5,9 @@ const goodbye = require('graceful-goodbye')
 const FramedStream = require('framed-stream')
 const path = require('bare-path')
 
+// test
+const b4a = require('b4a')
+
 const pipe = new FramedStream(Bare.IPC)
 
 const updaterConfig = {
