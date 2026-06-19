@@ -1,3 +1,6 @@
+// This file originates from https://github.com/geordangesink/hello-pear-worker
+
+const b4a = require('b4a')
 const PearRuntime = require('pear-runtime')
 const Hyperswarm = require('hyperswarm')
 const Corestore = require('corestore')
@@ -6,7 +9,12 @@ const FramedStream = require('framed-stream')
 const path = require('bare-path')
 
 const pipe = new FramedStream(Bare.IPC)
-
+// testing
+// oki
+// final?
+// come on
+// teeeeeeeeeeest
+b4a.from('hello')
 const updaterConfig = {
   dir: Bare.argv[2],
   app: Bare.argv[3],
