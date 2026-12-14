@@ -5,10 +5,11 @@
 > facts — the code is the reference for everything else. Index:
 > [AGENTS.md](../AGENTS.md).
 
-- `integrate.yml`: lint only — no build, no tests. `build-release.yml`: manual
-  dispatch, five per-platform jobs gated on the GitHub `release` environment
-  (signing secrets live there); covers only "make distributables" — `pear build`
-  and staging stay manual.
+- `integrate.yml` runs lint. The manual `build.yaml` calls `hello-pear-ci-build`
+  for unsigned packages at the selected commit. Set `PEAR_ELECTRON_UPGRADE_KEY`
+  in the app repository to supply a default public link.
+- `build-release.yml` uses signing secrets from the GitHub `release` environment.
+  Run `pear build` and stage the release separately.
 - `publish.yml` npm-publishes on any `v*` tag (what `npm version` creates) — don't
   tag unless releasing.
 - Rebrand trap: CI lowercases `productName` with `tr` only, but the snap/flatpak

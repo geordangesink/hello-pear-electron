@@ -251,7 +251,15 @@ graph TD
 
 ## CI Configuration <a name="ci-configuration"></a>
 
-Create a GitHub environment (Settings -> Environments) named `release`. Run the `Build Release` workflow to build in CI. This workflow requires these secrets for signed builds:
+Open **Actions → Build → Run workflow** in this repository. [`hello-pear-ci-build`](https://github.com/geordangesink/hello-pear-ci-build) builds the selected commit. Download the artifacts from the same run.
+
+Set `upgrade-key` to the public link from `pear touch`. If left blank, the builder uses this repository’s `PEAR_ELECTRON_UPGRADE_KEY` Actions variable, then the upgrade link in `package.json`.
+
+Forge embeds the selected link in the unsigned Linux AppImage, Snap and Flatpak tarball, macOS DMG and portable Windows ZIP.
+
+### Signed releases
+
+For signed macOS and Windows releases, use this app's **Build Release** workflow. Create a GitHub environment named `release` under **Settings → Environments** and add the signing secrets:
 
 | Secret                    | Platform | Notes                                                       |
 | ------------------------- | -------- | ----------------------------------------------------------- |

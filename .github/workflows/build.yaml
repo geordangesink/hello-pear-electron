@@ -1,0 +1,19 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      upgrade-key:
+        description: Public pear:// upgrade link to embed in the app
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: geordangesink/hello-pear-ci-build/.github/workflows/build-electron.yml@main
+    with:
+      repository: ${{ github.repository }}
+      ref: ${{ github.sha }}
+      upgrade-key: ${{ inputs.upgrade-key }}
