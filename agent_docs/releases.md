@@ -6,8 +6,8 @@
 > [AGENTS.md](../AGENTS.md).
 
 - `integrate.yml` runs lint. The manual `build.yaml` calls `hello-pear-ci-build`
-  for unsigned packages at the selected commit. Set `PEAR_ELECTRON_UPGRADE_KEY`
-  in the app repository to supply a default public link.
+  for unsigned packages at the selected commit. The `upgrade-key` input
+  overrides the link in `package.json`.
 - `build-release.yml` uses signing secrets from the GitHub `release` environment.
   Run `pear build` and stage the release separately.
 - `publish.yml` npm-publishes on any `v*` tag (what `npm version` creates) — don't
